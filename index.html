@@ -21,6 +21,19 @@ layout: default
   <a class="button" href="{{ p.cv | relative_url }}">download cv.pdf</a>
 </p>
 
+<h2>Dashboards</h2>
+<ul class="posts">
+  {% for d in site.data.dashboards %}
+  <li>
+    <span class="meta">./run</span>
+    <div>
+      <a href="{{ d.url | relative_url }}">{{ d.title }}</a>
+      <p>{{ d.description }}</p>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+
 <h2>Latest posts</h2>
 {% if site.posts.size > 0 %}
 <ul class="posts">

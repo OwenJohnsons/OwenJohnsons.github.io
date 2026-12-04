@@ -1,0 +1,37 @@
+---
+title: Dedispersion planner
+command: ./dm-me-maybe
+permalink: /tools/dm-plan/
+description: Interactive dedispersion plan calculator — DM steps, trial counts and smearing for a given observing setup.
+scripts:
+  - https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js
+  - /assets/js/dm-plan.js
+---
+<p>
+  Work out a dedispersion plan for an observing setup: how finely to step in DM,
+  how many trials that costs, and how much each smearing term (channel, DM step,
+  subband, sampling and scattering) broadens a pulse. Drag the sliders or type exact values.
+</p>
+
+<h2>Setup</h2>
+<form id="dm-controls" class="controls" onsubmit="return false">
+</form>
+<label class="check"><input type="checkbox" id="coherent"> -coherent <span>(coherent dedispersion: no intra-channel smearing)</span></label>
+<p id="dm-error" class="error" role="alert"></p>
+
+<h2>Suggested DM plan</h2>
+<div class="table-wrap" id="plan-table"></div>
+
+<h2>Smearing vs DM</h2>
+<div class="chart"><canvas id="smear-chart" aria-label="Smearing time against DM"></canvas></div>
+
+<h2>DM trials</h2>
+<div class="chart"><canvas id="trials-chart" aria-label="DM step and trials per unit DM against DM"></canvas></div>
+
+<h2>Smear values (ms)</h2>
+<div class="table-wrap" id="smear-table"></div>
+
+<p class="meta">
+  Ported from <code>DM-me-maybe.py</code>. Dispersion constant 4.148064239×10³ MHz² pc⁻¹ cm³ s;
+  scattering from the Bhat et al. (2004) empirical fit. Everything runs in your browser.
+</p>
