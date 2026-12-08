@@ -3,10 +3,10 @@
     "id": "2611.33524",
     "url": "https://arxiv.org/abs/2611.33524",
     "title": "Over a Half-decade Study of Crab Giant Pulses Observed with I-LOFAR",
-    "authors": "Owen A. Johnson et al.",
+    "authors": "Johnson et al.",
     "first_author": true,
-    "date": "2026-11-26",
-    "date_text": "26 November 2026",
+    "date": "2026-11-24",
+    "date_text": "24 November 2026",
     "venue": "arXiv:2611.33524",
     "abstract": "This work details the analysis of 1,048,138 single pulses from the Crab pulsar detected with the Irish LOFAR station over a 6-year observation campaign spanning 154 epochs and 347.9 hours at 110-190 MHz. Of the detections in the sample 550,445 are giant pulses (GPs, with S/N ≥ 10), making it the largest analysed sample to date. The power law indices for the S/N, flux density and fluence distributions range from 3.0-3.4 for the main pulse population and 3.3-3.5 for the inter-pulse population. A subset of 5,474 GPs (with S/N ≥ 100) were used to model scattering across the observing band to investigate the entanglement of dispersion measure (DM) and scattering. It was found that DM and scattering have a strong correlation coefficient of 0.70-0.71 across the entire campaign. Removing the long-term trend using a running median windowed at 125-190 days lowers the correlation to 0.48-0.50 respectively. The implications of these DM and scattering observations from the perspective of both the Crab Nebula's structure and the solar wind are discussed, including a rise in DM from August to October 2024 indicating AU-scale density variation consistent with fine substructure within Rayleigh-Taylor shaped filamentary ejecta.",
     "image": "/assets/papers/2611.33524.jpg"
@@ -24,39 +24,51 @@
     "image": "/assets/papers/2607.25762.jpg"
   },
   {
+    "id": "2607.19585",
+    "url": "https://arxiv.org/abs/2607.19585",
+    "title": "Characterising the response of an International LOFAR Station",
+    "authors": "Vincetti et al., with Owen A. Johnson",
+    "first_author": false,
+    "date": "2026-07-21",
+    "date_text": "21 July 2026",
+    "venue": "arXiv:2607.19585",
+    "abstract": "Phased-array radio interferometers with fixed antennas are a highly scalable design which can achieve a large gain. However they are complex systems and challenging to calibrate. Here we examine the response of an International LOFAR Station, the high-band antennas of the Irish LOFAR station. In modelling our measured responses, we account for projection effects, the frequency-dependence of the aperture efficiency and pulsar spectra, as well as sky and instrumental noise contributions. We perform long-track observations of 11 bright pulsars as they move across the sky, apply RFI mitigation and determine the signal-to-noise ratio response as a function of time, elevation and azimuth. We use the DreamBeam software to model the beam response of the station to compare with what is observed. The sensitivity map so obtained was validated using observations of PSR B0329+54 on the Swedish LOFAR station. As expected, the sensitivity is higher near the zenith. However, an asymmetry with respect to the zenith point is detected. Characterising the instrumental response in azimuth reveals a better performance as the targets rise, as compared to when they set. This trend is seen for all pulsars and is consistent with other International Stations. The magnitude of the effect can exceed 20%. We consider variations in the beam model and noise level, both frequency- and time- dependent, to try to account for this. A possible explanation for the hysteresis-like response in elevation could be an imbalanced signal weighting of the polarisation components. This work addresses the importance of accurate beam modelling and noise evaluation for the LOFAR 2.0 system upgrade as well as being relevant to the under-construction SKA-Low facility.",
+    "image": "/assets/papers/2607.19585.jpg"
+  },
+  {
+    "id": "2607.03090",
+    "url": "https://arxiv.org/abs/2607.03090",
+    "title": "A Square Kilometre Array Pulsar Census",
+    "authors": "Keane et al., with O. A. Johnson",
+    "first_author": false,
+    "date": "2026-07-03",
+    "date_text": "3 July 2026",
+    "venue": "arXiv:2607.03090",
+    "abstract": "Most of the pulsar science case with the Square Kilometre Array (SKA) depends on long-term precision timing of a large number of pulsars, as well as their astrometric measurements using very long baseline interferometry (VLBI). However, before we can time them, or VLBI them, we must first find them. Here, we describe the considerations and strategies needed when planning an all-sky blind pulsar survey using the SKA. Based on our understanding of the pulsar population, the performance of the now-under-construction SKA elements, and practical constraints such as evading radio frequency interference, we project pulsar survey yields; this is done using two complementary methods for a number of illustrative survey designs, combining SKA-Low and SKA-Mid Bands 1 and 2 in a variety of ways. A composite survey using both SKA-Mid and SKA-Low is optimal, with Mid Band 2 focused in the plane. We find that, given its much higher effective area and survey speed, the best strategy is to use SKA-Low to cover as much sky as possible, ideally also overlapping with the areas covered by Mid. We find that an all-sky blind survey with Phase 1 of the SKA with the AA* array assembly will detect ∼10,000 slow pulsars and ∼ 800 millisecond pulsars (MSPs) if SKA-Mid covers the region within 5° of the plane, while higher latitudes will be covered with SKA-Low. For the same survey region the yield with AA4 is ∼ 20% higher, but this increases considerably by broadening the range covered by SKA-Mid Bands 1 and 2. In particular one could expect a yield of ∼ 1300 MSPs with AA4. The pulsar census will enable us to set new constraints on the uncertain physical properties of the entire neutron star population. This will be crucial for addressing major SKA science questions including the dense-matter equation of state, strong-field gravity tests, and gravitational wave astronomy.",
+    "image": "/assets/papers/2607.03090.jpg"
+  },
+  {
+    "id": "2512.16153",
+    "url": "https://arxiv.org/abs/2512.16153",
+    "title": "A Square Kilometre Array Pulsar Census",
+    "authors": "Keane et al., with O. A. Johnson",
+    "first_author": false,
+    "date": "2025-12-18",
+    "date_text": "18 December 2025",
+    "venue": "arXiv:2512.16153",
+    "abstract": "Most of the pulsar science case with the Square Kilometre Array (SKA) depends on long-term precision pulsar timing of a large number of pulsars, as well as astrometric measurements of these using very long baseline interferometry (VLBI). But before we can time them, or VLBI them, we must first find them. Here, we describe the considerations and strategies one needs to account for when planning an all-sky blind pulsar survey using the SKA. Based on our understanding of the pulsar population, the performance of the now-under-construction SKA elements, and practical constraints such as evading radio frequency interference, we project pulsar survey yields using two complementary methods for a number of illustrative survey designs, combining SKA1-Low and SKA1-Mid Bands 1 and 2 in a variety of ways. A composite survey using both Mid and Low is optimal, with Mid Band 2 focused in the plane. We find that, given its much higher effective area and survey speed, the best strategy is to use SKA1-Low to cover as much sky as possible, ideally also overlapping with the areas covered by Mid. In our most realistic scenario, we find that an all-sky blind survey with Phase 1 of the SKA with the AA* array assembly will detect ∼10,000 slow pulsars and ∼ 800 millisecond pulsars (MSPs) if SKA1-Mid covers the region within 5° of the plane, while higher latitudes will be covered with SKA1-Low. The yield with AA4 is ∼ 20% higher. One could increase these numbers by increasing the range covered by SKA1-Mid Bands 1 and 2, at the cost of a considerably longer survey. The pulsar census will enable us to set new constraints on the uncertain physical properties of the entire neutron star population. This will be crucial for addressing major SKA science questions including the dense-matter equation of state, strong-field gravity tests, and gravitational wave astronomy.",
+    "image": "/assets/papers/2512.16153.jpg"
+  },
+  {
     "id": "2508.15435",
     "url": "https://arxiv.org/abs/2508.15435",
     "title": "Radio Observations of a Candidate Redback Millisecond Pulsar: 1FGL J0523.5-2529",
-    "authors": "O. A. Johnson et al.",
+    "authors": "Johnson et al.",
     "first_author": true,
     "date": "2025-08-21",
     "date_text": "21 August 2025",
-    "venue": "Open Journal of Astrophysics (2025)",
-    "image": null,
-    "abstract": "Redback pulsars are a subclass of millisecond pulsar system with a low-mass non-degenerate companion star being ablated by the pulsar. They are of interest due to the insights they can provide for late-stage pulsar evolution during the recycling process. J0523.5-2529 is one such candidate where redback-like emission has been seen at multiple wavelengths except radio. It is a system with a binary orbit of 16.5 hours and a low-mass non-degenerate companion of approximately 0.8 solar masses. The aim of this work was to conduct follow-up radio observations to search for any exhibited radio pulsar emission from J0523.5-2529. This work employs a periodicity and single burst search across 74 percent of the system's orbital phase using a total of 34.5 hours of observations. Observations were carried out using the Murriyang Telescope at Parkes and the Robert C. Byrd Green Bank Telescope (GBT). Despite extensive orbital phase coverage, no periodic or single-pulse radio emission was detected above a signal-to-noise threshold of 7. A comprehensive search for radio pulsations from J0523.5-2529 using Parkes and GBT yielded no significant emission, likely due to intrinsic faintness, scattering, or eclipses by the companion's outflow. The results demonstrate the elusiveness of the pulsar component in some redback systems and highlight the need for multi-wavelength follow-up and higher-frequency radio observations to constrain the source nature and binary dynamics."
-  },
-  {
-    "id": "2505.09549",
-    "url": "https://arxiv.org/abs/2505.09549",
-    "title": "Long-term Timing Results of Ecliptic Pulsars Observed with I-LOFAR",
-    "authors": "Susarla et al., with O. A. Johnson",
-    "first_author": false,
-    "date": "2025-05-14",
-    "date_text": "14 May 2025",
-    "venue": "A&A 698, A248 (2025)",
-    "image": null,
-    "abstract": "Pulsar timing at low frequencies offers a powerful tool for studying the interstellar medium. Additionally, pulsar observations in the ecliptic enables us to study the effects of the solar wind which becomes much more prominent at low radio frequencies. The Irish station of the LOw Frequency ARray (I-LOFAR) is a sensitive low-frequency radio telescope, capable of delivering high-precision data for pulsar studies. We present a comprehensive dataset of times-of-arrival, timing solutions and dispersion measure (DM) time series for seven ecliptic pulsars observed over two-to-three years with I-LOFAR. The primary objectives are to investigate time-dependent dispersion effects and provide high-precision timing data for pulsar timing experiments. We measure DM variations through pulsar timing and analysed these across different ecliptic latitudes to assess the impact of the solar wind on each pulsar. We model the intrinsic pulse-profile variability as a function of frequency. The high-precision DM time series for all seven pulsars exhibit clear variations dependent on their ecliptic latitudes, revealing the impact of the solar wind. Some pulsars show significant changes in their pulse widths across the frequency band, while others remain stable. We examine and quantify the pulse-nulling present in PSR J0826+2637, we report evidence for DM chromaticity in PSR J1645-0317, and we describe how PSR J2145-0750's DM precision is such that it could resolve the ionospheric DM contribution. This makes it a target of interest for telescopes in areas of the globe where the ionospheric electron density is higher, e.g. the Murchison Radio Observatory in Australia. This data release underscores the potential of I-LOFAR, or any standalone international LOFAR station, for advancing low-frequency pulsar studies, particularly in analyses of dispersion in the interstellar medium, the solar wind and the ionosphere."
-  },
-  {
-    "id": "2310.15704",
-    "url": "https://arxiv.org/abs/2310.15704",
-    "title": "A Simultaneous Dual-site Technosignature Search Using International LOFAR Stations",
-    "authors": "Owen A. Johnson et al.",
-    "first_author": true,
-    "date": "2023-10-24",
-    "date_text": "24 October 2023",
-    "venue": "AJ 166, 193 (2023)",
-    "abstract": "The Search for Extraterrestrial Intelligence aims to find evidence of technosignatures, which can point toward the possible existence of technologically advanced extraterrestrial life. Radio signals similar to those engineered on Earth may be transmitted by other civilizations, motivating technosignature searches across the entire radio spectrum. In this endeavor, the low-frequency radio band has remained largely unexplored; with prior radio searches primarily above 1 GHz. In this survey at 110-190 MHz, observations of 1,631,198 targets from TESS and Gaia are reported. Observations took place simultaneously with two international stations (noninterferometric) of the Low Frequency Array in Ireland and Sweden. We can reject the presence of any Doppler drifting narrowband transmissions in the barycentric frame of reference, with equivalent isotropic radiated power of 10^17 W, for 0.4 million (or 1.3 million) stellar systems at 110 (or 190) MHz. This work demonstrates the effectiveness of using multisite simultaneous observations for rejecting anthropogenic signals in the search for technosignatures.",
-    "image": null
+    "venue": "arXiv:2508.15435",
+    "abstract": "Redback pulsars are a subclass of millisecond pulsar system with a low-mass non-degenerate companion star being ablated by the pulsar. They are of interest due to the insights they can provide for late-stage pulsar evolution during the recycling process. J0523.5-2529 is one such candidate where redback-like emission has been seen at multiple wavelengths except radio. It is a system with a binary orbit of 16.5 hours and a low-mass non-degenerate companion of approximately 0.8 solar masses. The aim of this work was to conduct follow-up radio observations to search for any exhibited radio pulsar emission from J0523.5-2529. This work employs a periodicity and single burst search across 74 percent of the system's orbital phase using a total of 34.5 hours of observations. Observations were carried out using the Murriyang Telescope at Parkes and the Robert C. Byrd Green Bank Telescope (GBT). Despite extensive orbital phase coverage, no periodic or single-pulse radio emission was detected above a signal-to-noise threshold of 7. A comprehensive search for radio pulsations from J0523.5-2529 using Parkes and GBT yielded no significant emission, likely due to intrinsic faintness, scattering, or eclipses by the companion's outflow. The results demonstrate the elusiveness of the pulsar component in some redback systems and highlight the need for multi-wavelength follow-up and higher-frequency radio observations to constrain the source nature and binary dynamics.",
+    "image": "/assets/papers/2508.15435.jpg"
   }
 ]
