@@ -1,0 +1,38 @@
+[
+  {
+    "id": "2611.33524",
+    "url": "https://arxiv.org/abs/2611.33524",
+    "title": "Over a Half-decade Study of Crab Giant Pulses Observed with I-LOFAR",
+    "authors": "Owen A. Johnson et al.",
+    "first_author": true,
+    "date": "2026-11-24",
+    "date_text": "24 November 2026",
+    "venue": "arXiv:2611.33524",
+    "abstract": "This work details the analysis of 1,048,138 single pulses from the Crab pulsar detected with the Irish LOFAR station over a 6-year observation campaign spanning 154 epochs and 347.9 hours at 110-190 MHz. Of the detections in the sample 550,445 are giant pulses (GPs, with S/N ≥ 10), making it the largest analysed sample to date. The power law indices for the S/N, flux density and fluence distributions range from 3.0-3.4 for the main pulse population and 3.3-3.5 for the inter-pulse population. A subset of 5,474 GPs (with S/N ≥ 100) were used to model scattering across the observing band to investigate the entanglement of dispersion measure (DM) and scattering. It was found that DM and scattering have a strong correlation coefficient of 0.70-0.71 across the entire campaign. Removing the long-term trend using a running median windowed at 125-190 days lowers the correlation to 0.48-0.50 respectively. The implications of these DM and scattering observations from the perspective of both the Crab Nebula's structure and the solar wind are discussed, including a rise in DM from August to October 2024 indicating AU-scale density variation consistent with fine substructure within Rayleigh-Taylor shaped filamentary ejecta.",
+    "image": "/assets/papers/2611.33524.jpg"
+  },
+  {
+    "id": "2607.25762",
+    "url": "https://arxiv.org/abs/2607.25762",
+    "title": "The Lunar Farside Transients and Technology Telescope (LFT3) Mission",
+    "authors": "DeBoer et al., with Owen A. Johnson",
+    "first_author": false,
+    "date": "2026-07-28",
+    "date_text": "28 July 2026",
+    "venue": "arXiv:2607.25762",
+    "abstract": "We present here an overview of the Lunar Farside Transients and Technology Telescope (LFT3) mission to take advantage of the extremely clear radio frequency environment on the lunar farside. Radio observations performed from the lunar farside effectively and fully mitigate two unavoidable limitations of terrestrial-based radio telescopes: (i) the prevalence of interfering radio transmitters from human activity; and (ii) the impact of the Earth's ionosphere. However, in the era of cost-effective access to the Moon, there are many scheduled lunar missions over the next few years, and the window of opportunity to perform radio interference-free observations from the lunar farside is closing fast. LFT3 is the only mission proposed to go to the lunar farside and exploit this unique opportunity in human history. LFT3 will observe in an uncluttered radio environment to conduct unambiguous technosignature searches, transient surveys, solar physics and planetary emissions studies, spectral line observations, and cosmological science observations. LFT3 will provide an important incumbent use of the microwave spectrum for cislunar radio astronomy.",
+    "image": "/assets/papers/2607.25762.jpg"
+  },
+  {
+    "id": "2310.15704",
+    "url": "https://arxiv.org/abs/2310.15704",
+    "title": "A Simultaneous Dual-site Technosignature Search Using International LOFAR Stations",
+    "authors": "Owen A. Johnson et al.",
+    "first_author": true,
+    "date": "2023-10-24",
+    "date_text": "24 October 2023",
+    "venue": "AJ 166, 193 (2023)",
+    "abstract": "The Search for Extraterrestrial Intelligence aims to find evidence of technosignatures, which can point toward the possible existence of technologically advanced extraterrestrial life. Radio signals similar to those engineered on Earth may be transmitted by other civilizations, motivating technosignature searches across the entire radio spectrum. In this endeavor, the low-frequency radio band has remained largely unexplored; with prior radio searches primarily above 1 GHz. In this survey at 110-190 MHz, observations of 1,631,198 targets from TESS and Gaia are reported. Observations took place simultaneously with two international stations (noninterferometric) of the Low Frequency Array in Ireland and Sweden. We can reject the presence of any Doppler drifting narrowband transmissions in the barycentric frame of reference, with equivalent isotropic radiated power of 10^17 W, for 0.4 million (or 1.3 million) stellar systems at 110 (or 190) MHz. This work demonstrates the effectiveness of using multisite simultaneous observations for rejecting anthropogenic signals in the search for technosignatures.",
+    "image": null
+  }
+]

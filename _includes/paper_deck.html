@@ -1,0 +1,32 @@
+{% comment %}Recent papers deck. Data: _data/recent_papers.json, written weekly by scripts/update_papers.py.{% endcomment %}
+{% assign papers = site.data.recent_papers %}
+{% if papers and papers.size > 0 %}
+<div class="deck" data-deck aria-roledescription="carousel" aria-label="Recent papers">
+  <div class="deck__bar">
+    <span class="deck__prompt">$ ./papers --latest</span>
+    <span class="deck__count" aria-live="polite" data-deck-count>{{ papers.size }} papers</span>
+  </div>
+  <div class="deck__slides">
+    {% for p in papers %}
+    <article class="deck__slide" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ papers.size }}"{% unless forloop.first %} data-hidden{% endunless %}>
+      <figure class="deck__fig">
+        {% if p.image %}<img src="{{ p.image | relative_url }}" alt="First figure from {{ p.title | escape }}" loading="lazy" decoding="async">
+        {% else %}<span class="deck__noimg">arXiv:{{ p.id }}</span>{% endif %}
+      </figure>
+      <div class="deck__text">
+        <p class="deck__meta"><time datetime="{{ p.date }}">{{ p.date_text }}</time> · {{ p.venue }}{% if p.first_author %} <span class="tag">first author</span>{% endif %}</p>
+        <h3 class="deck__title"><a href="{{ p.url }}">{{ p.title }}</a></h3>
+        <p class="deck__authors">{{ p.authors }}</p>
+        <p class="deck__abstract">{{ p.abstract }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="deck__controls">
+    <button class="button" type="button" data-deck-prev aria-label="Previous paper">&lt; prev</button>
+    <button class="button" type="button" data-deck-next aria-label="Next paper">next &gt;</button>
+    <button class="button deck__pause" type="button" data-deck-pause aria-pressed="false">Pause</button>
+  </div>
+</div>
+<script src="{{ '/assets/js/deck.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
+{% endif %}
