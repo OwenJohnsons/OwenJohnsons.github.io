@@ -25,7 +25,7 @@ import xml.etree.ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "_data" / "recent_papers.json"
 IMG_DIR = ROOT / "assets" / "papers"
-N_PAPERS = 5
+N_PAPERS = 6
 
 # Who to match: (surname, first initial, middle initial or None). Johnson is a common
 # name, so an author with a middle initial only counts when it is the right one
