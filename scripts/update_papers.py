@@ -85,7 +85,7 @@ def search() -> list[dict]:
     q = urllib.parse.urlencode({"search_query": terms, "sortBy": "submittedDate",
                                 "sortOrder": "descending", "max_results": 60})
     feed = ET.fromstring(get(f"https://export.arxiv.org/api/query?{q}"))
-    papers = []
+    papers, seen_titles = [], set()
     for e in feed.findall(f"{ATOM}entry"):
         authors = [a.findtext(f"{ATOM}name", "").strip() for a in e.findall(f"{ATOM}author")]
         cats = [c.get("term", "") for c in e.findall(f"{ATOM}category")]
@@ -93,6 +93,10 @@ def search() -> list[dict]:
             continue
         if not any(c.startswith(CATEGORIES) for c in cats):
             continue
+        title_key = re.sub(r"[^a-z0-9]", "", plain(e.findtext(f"{ATOM}title", "")))
+        if title_key in seen_titles:                  # same paper posted twice: keep the newest
+            continue
+        seen_titles.add(title_key)
         abs_url = e.findtext(f"{ATOM}id", "").strip()
         aid = re.sub(r"v\d+$", "", abs_url.rsplit("/abs/", 1)[-1])
         papers.append({
