@@ -48,18 +48,6 @@
     "image": "/assets/papers/2607.03090.jpg"
   },
   {
-    "id": "2512.16153",
-    "url": "https://arxiv.org/abs/2512.16153",
-    "title": "A Square Kilometre Array Pulsar Census",
-    "authors": "Keane et al., with O. A. Johnson",
-    "first_author": false,
-    "date": "2025-12-18",
-    "date_text": "18 December 2025",
-    "venue": "arXiv:2512.16153",
-    "abstract": "Most of the pulsar science case with the Square Kilometre Array (SKA) depends on long-term precision pulsar timing of a large number of pulsars, as well as astrometric measurements of these using very long baseline interferometry (VLBI). But before we can time them, or VLBI them, we must first find them. Here, we describe the considerations and strategies one needs to account for when planning an all-sky blind pulsar survey using the SKA. Based on our understanding of the pulsar population, the performance of the now-under-construction SKA elements, and practical constraints such as evading radio frequency interference, we project pulsar survey yields using two complementary methods for a number of illustrative survey designs, combining SKA1-Low and SKA1-Mid Bands 1 and 2 in a variety of ways. A composite survey using both Mid and Low is optimal, with Mid Band 2 focused in the plane. We find that, given its much higher effective area and survey speed, the best strategy is to use SKA1-Low to cover as much sky as possible, ideally also overlapping with the areas covered by Mid. In our most realistic scenario, we find that an all-sky blind survey with Phase 1 of the SKA with the AA* array assembly will detect ∼10,000 slow pulsars and ∼ 800 millisecond pulsars (MSPs) if SKA1-Mid covers the region within 5° of the plane, while higher latitudes will be covered with SKA1-Low. The yield with AA4 is ∼ 20% higher. One could increase these numbers by increasing the range covered by SKA1-Mid Bands 1 and 2, at the cost of a considerably longer survey. The pulsar census will enable us to set new constraints on the uncertain physical properties of the entire neutron star population. This will be crucial for addressing major SKA science questions including the dense-matter equation of state, strong-field gravity tests, and gravitational wave astronomy.",
-    "image": "/assets/papers/2512.16153.jpg"
-  },
-  {
     "id": "2508.15435",
     "url": "https://arxiv.org/abs/2508.15435",
     "title": "Radio Observations of a Candidate Redback Millisecond Pulsar: 1FGL J0523.5-2529",
@@ -70,5 +58,17 @@
     "venue": "arXiv:2508.15435",
     "abstract": "Redback pulsars are a subclass of millisecond pulsar system with a low-mass non-degenerate companion star being ablated by the pulsar. They are of interest due to the insights they can provide for late-stage pulsar evolution during the recycling process. J0523.5-2529 is one such candidate where redback-like emission has been seen at multiple wavelengths except radio. It is a system with a binary orbit of 16.5 hours and a low-mass non-degenerate companion of approximately 0.8 solar masses. The aim of this work was to conduct follow-up radio observations to search for any exhibited radio pulsar emission from J0523.5-2529. This work employs a periodicity and single burst search across 74 percent of the system's orbital phase using a total of 34.5 hours of observations. Observations were carried out using the Murriyang Telescope at Parkes and the Robert C. Byrd Green Bank Telescope (GBT). Despite extensive orbital phase coverage, no periodic or single-pulse radio emission was detected above a signal-to-noise threshold of 7. A comprehensive search for radio pulsations from J0523.5-2529 using Parkes and GBT yielded no significant emission, likely due to intrinsic faintness, scattering, or eclipses by the companion's outflow. The results demonstrate the elusiveness of the pulsar component in some redback systems and highlight the need for multi-wavelength follow-up and higher-frequency radio observations to constrain the source nature and binary dynamics.",
     "image": "/assets/papers/2508.15435.jpg"
+  },
+  {
+    "id": "2507.04518",
+    "url": "https://arxiv.org/abs/2507.04518",
+    "title": "RRAT-like behaviour of PSR B0656+14 observed with I-LOFAR",
+    "authors": "Susarla et al., with O. A. Johnson",
+    "first_author": false,
+    "date": "2025-07-06",
+    "date_text": "6 July 2025",
+    "venue": "A&A 700, A170 (2025)",
+    "abstract": "Single pulse studies offer vital insights into the emission physics of pulsars, particularly in the case of young, nearby sources where intrinsic variability is often pronounced. PSR B0656+14, known for its sporadic and sometimes intense pulses, provides an excellent opportunity to investigate such behaviour at low radio frequencies. This study aims to characterize the single pulse behaviour of PSR B0656+14 using low-frequency observations at 110-190 MHz from the Irish LOFAR station. Single-pulse extraction is performed, and individual pulse DMs are estimated to probe pulse-to-pulse dispersion variability. We also perform a wait-time analysis to understand the statistical nature of pulse occurrence, and estimate the spectral index from frequency-resolved flux density measurements. The pulse energy distribution is modelled using a combination of log-normal and power-law components. A total of 41 pulses were detected in a 5-hour observation, allowing a wait-time distribution analysis which is well-modelled by an exponential function, indicative of a Poisson process. Profile stability analysis indicates that a significant number of pulses are required to reach a stable average profile, unusual compared to many other pulsars. The single-pulse spectral index varies significantly from pulse to pulse, with a mean value of α= -0.5 and a standard deviation of Δα=1.3. The pulse energy distribution shows a hybrid behaviour, consistent of a log-normal distribution and a power-law tail. Our results confirm that PSR B0656+14 exhibits highly variable, memory-less emission at low frequencies, with characteristics that resemble those seen in some rotating radio transients (RRATs). If such variability proves to be widespread among pulsars, population synthesis models and survey yield predictions would need to incorporate this currently overlooked feature to ensure accuracy.",
+    "image": "/assets/papers/2507.04518.jpg"
   }
 ]
