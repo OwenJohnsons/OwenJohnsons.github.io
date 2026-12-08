@@ -26,10 +26,12 @@ education:
     institution: Trinity College Dublin
     years: 2022–26
     thesis: Exploring the Radio Sky for Natural and Artificial Transient Sources
+    thesis_url: https://www.tara.tcd.ie/items/325dfac8-7553-4c68-aea6-f2471548321b
     advisor: E.F. Keane
     advisor_url: https://sites.google.com/site/evankeane/
   - degree: BSc (Hons.), Physics with Astronomy & Space Science
     institution: University College Dublin
     years: 2018–22
     thesis: Using the Old Open Clusters for Galactic Tracing
+    thesis_url: /downloads/papers/undergrad_thesis.pdf
     advisor: A. Martin-Carrillo

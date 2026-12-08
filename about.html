@@ -28,7 +28,7 @@ permalink: /about/
     <span class="what">
       <strong>{{ e.degree }}</strong> — {{ e.institution }}
       <ul>
-        <li>Thesis: {{ e.thesis }}</li>
+        <li>Thesis: {{ e.thesis }}{% if e.thesis_url %} <a class="button button--sm" href="{{ e.thesis_url | relative_url }}">read thesis</a>{% endif %}</li>
         <li>Advisor: {{ e.advisor }}</li>
       </ul>
     </span>

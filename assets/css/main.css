@@ -232,3 +232,6 @@ td { color: var(--bright); border-bottom: 1px dashed var(--border); }
 .deck__controls[hidden], .deck:not(.is-live) .deck__controls { display: none; }
 @media (max-width: 640px) { .deck__slide { grid-template-columns: minmax(0, 1fr); } .deck__abstract { -webkit-line-clamp: 8; line-clamp: 8; } }
 @media (prefers-reduced-motion: reduce) { .deck.is-live .deck__slide { transition: none; } }
+
+/* small inline button, e.g. "read thesis" beside an education entry */
+.button--sm { padding: 0 .5rem; margin-left: .4rem; font-size: .8rem; box-shadow: none; }

@@ -4,6 +4,8 @@ appointments:
   - title: Postdoctoral Research Associate
     where: California Institute of Technology (Caltech)
     when: Present
+    notes:
+      - Working with the LWA and DSA to find novel transients such as long-period transients (LPTs), binary pulsars and technosignatures
   - title: Researcher
     where: Frontiers Development Lab (FDL.AI)
     when: Jun 2024 – Aug 2024
