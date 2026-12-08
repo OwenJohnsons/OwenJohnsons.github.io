@@ -5,8 +5,8 @@
     "title": "Over a Half-decade Study of Crab Giant Pulses Observed with I-LOFAR",
     "authors": "Owen A. Johnson et al.",
     "first_author": true,
-    "date": "2026-11-24",
-    "date_text": "24 November 2026",
+    "date": "2026-11-26",
+    "date_text": "26 November 2026",
     "venue": "arXiv:2611.33524",
     "abstract": "This work details the analysis of 1,048,138 single pulses from the Crab pulsar detected with the Irish LOFAR station over a 6-year observation campaign spanning 154 epochs and 347.9 hours at 110-190 MHz. Of the detections in the sample 550,445 are giant pulses (GPs, with S/N ≥ 10), making it the largest analysed sample to date. The power law indices for the S/N, flux density and fluence distributions range from 3.0-3.4 for the main pulse population and 3.3-3.5 for the inter-pulse population. A subset of 5,474 GPs (with S/N ≥ 100) were used to model scattering across the observing band to investigate the entanglement of dispersion measure (DM) and scattering. It was found that DM and scattering have a strong correlation coefficient of 0.70-0.71 across the entire campaign. Removing the long-term trend using a running median windowed at 125-190 days lowers the correlation to 0.48-0.50 respectively. The implications of these DM and scattering observations from the perspective of both the Crab Nebula's structure and the solar wind are discussed, including a rise in DM from August to October 2024 indicating AU-scale density variation consistent with fine substructure within Rayleigh-Taylor shaped filamentary ejecta.",
     "image": "/assets/papers/2611.33524.jpg"
@@ -22,6 +22,30 @@
     "venue": "arXiv:2607.25762",
     "abstract": "We present here an overview of the Lunar Farside Transients and Technology Telescope (LFT3) mission to take advantage of the extremely clear radio frequency environment on the lunar farside. Radio observations performed from the lunar farside effectively and fully mitigate two unavoidable limitations of terrestrial-based radio telescopes: (i) the prevalence of interfering radio transmitters from human activity; and (ii) the impact of the Earth's ionosphere. However, in the era of cost-effective access to the Moon, there are many scheduled lunar missions over the next few years, and the window of opportunity to perform radio interference-free observations from the lunar farside is closing fast. LFT3 is the only mission proposed to go to the lunar farside and exploit this unique opportunity in human history. LFT3 will observe in an uncluttered radio environment to conduct unambiguous technosignature searches, transient surveys, solar physics and planetary emissions studies, spectral line observations, and cosmological science observations. LFT3 will provide an important incumbent use of the microwave spectrum for cislunar radio astronomy.",
     "image": "/assets/papers/2607.25762.jpg"
+  },
+  {
+    "id": "2508.15435",
+    "url": "https://arxiv.org/abs/2508.15435",
+    "title": "Radio Observations of a Candidate Redback Millisecond Pulsar: 1FGL J0523.5-2529",
+    "authors": "O. A. Johnson et al.",
+    "first_author": true,
+    "date": "2025-08-21",
+    "date_text": "21 August 2025",
+    "venue": "Open Journal of Astrophysics (2025)",
+    "image": null,
+    "abstract": "Redback pulsars are a subclass of millisecond pulsar system with a low-mass non-degenerate companion star being ablated by the pulsar. They are of interest due to the insights they can provide for late-stage pulsar evolution during the recycling process. J0523.5-2529 is one such candidate where redback-like emission has been seen at multiple wavelengths except radio. It is a system with a binary orbit of 16.5 hours and a low-mass non-degenerate companion of approximately 0.8 solar masses. The aim of this work was to conduct follow-up radio observations to search for any exhibited radio pulsar emission from J0523.5-2529. This work employs a periodicity and single burst search across 74 percent of the system's orbital phase using a total of 34.5 hours of observations. Observations were carried out using the Murriyang Telescope at Parkes and the Robert C. Byrd Green Bank Telescope (GBT). Despite extensive orbital phase coverage, no periodic or single-pulse radio emission was detected above a signal-to-noise threshold of 7. A comprehensive search for radio pulsations from J0523.5-2529 using Parkes and GBT yielded no significant emission, likely due to intrinsic faintness, scattering, or eclipses by the companion's outflow. The results demonstrate the elusiveness of the pulsar component in some redback systems and highlight the need for multi-wavelength follow-up and higher-frequency radio observations to constrain the source nature and binary dynamics."
+  },
+  {
+    "id": "2505.09549",
+    "url": "https://arxiv.org/abs/2505.09549",
+    "title": "Long-term Timing Results of Ecliptic Pulsars Observed with I-LOFAR",
+    "authors": "Susarla et al., with O. A. Johnson",
+    "first_author": false,
+    "date": "2025-05-14",
+    "date_text": "14 May 2025",
+    "venue": "A&A 698, A248 (2025)",
+    "image": null,
+    "abstract": "Pulsar timing at low frequencies offers a powerful tool for studying the interstellar medium. Additionally, pulsar observations in the ecliptic enables us to study the effects of the solar wind which becomes much more prominent at low radio frequencies. The Irish station of the LOw Frequency ARray (I-LOFAR) is a sensitive low-frequency radio telescope, capable of delivering high-precision data for pulsar studies. We present a comprehensive dataset of times-of-arrival, timing solutions and dispersion measure (DM) time series for seven ecliptic pulsars observed over two-to-three years with I-LOFAR. The primary objectives are to investigate time-dependent dispersion effects and provide high-precision timing data for pulsar timing experiments. We measure DM variations through pulsar timing and analysed these across different ecliptic latitudes to assess the impact of the solar wind on each pulsar. We model the intrinsic pulse-profile variability as a function of frequency. The high-precision DM time series for all seven pulsars exhibit clear variations dependent on their ecliptic latitudes, revealing the impact of the solar wind. Some pulsars show significant changes in their pulse widths across the frequency band, while others remain stable. We examine and quantify the pulse-nulling present in PSR J0826+2637, we report evidence for DM chromaticity in PSR J1645-0317, and we describe how PSR J2145-0750's DM precision is such that it could resolve the ionospheric DM contribution. This makes it a target of interest for telescopes in areas of the globe where the ionospheric electron density is higher, e.g. the Murchison Radio Observatory in Australia. This data release underscores the potential of I-LOFAR, or any standalone international LOFAR station, for advancing low-frequency pulsar studies, particularly in analyses of dispersion in the interstellar medium, the solar wind and the ionosphere."
   },
   {
     "id": "2310.15704",
