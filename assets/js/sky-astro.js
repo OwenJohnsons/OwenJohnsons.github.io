@@ -132,7 +132,46 @@
     return out;
   }
 
-  const api = { sites, jd, msFromJd, gmst, precess, altaz, sunRaDec, roemer, baryToUtcMs, track, bursts };
+
+  // J2000 equatorial -> Galactic (deg).
+  const EQ2GAL = [
+    [-0.0548755604, -0.8734370902, -0.4838350155],
+    [0.4941094279, -0.4448296300, 0.7469822445],
+    [-0.8676661490, -0.1980763734, 0.4559837762],
+  ];
+  function eqToGal(ra, dec) {
+    const a = ra * D2R, d = dec * D2R;
+    const v = [Math.cos(d) * Math.cos(a), Math.cos(d) * Math.sin(a), Math.sin(d)];
+    const g = EQ2GAL.map((r) => r[0] * v[0] + r[1] * v[1] + r[2] * v[2]);
+    return { l: mod360(Math.atan2(g[1], g[0]) * R2D), b: Math.asin(Math.max(-1, Math.min(1, g[2]))) * R2D };
+  }
+
+  // Mollweide with l = 0 at the centre and l increasing to the left.
+  // Returns normalised coordinates x, y in [-1, 1] (x right, y up).
+  function mollweide(l, b) {
+    const lam = -(((l + 180) % 360 + 360) % 360 - 180) * D2R;
+    const phi = b * D2R;
+    let th = phi;
+    if (Math.abs(phi) < Math.PI / 2 - 1e-9) {
+      for (let k = 0; k < 50; k++) {
+        const f = 2 * th + Math.sin(2 * th) - Math.PI * Math.sin(phi);
+        const dth = -f / (2 + 2 * Math.cos(2 * th));
+        th += dth;
+        if (Math.abs(dth) < 1e-10) break;
+      }
+    }
+    return { x: (lam * Math.cos(th)) / Math.PI, y: Math.sin(th) };
+  }
+
+  function mollweideInverse(x, y) {
+    if (x * x + y * y > 1) return null;
+    const th = Math.asin(y);
+    const b = Math.asin((2 * th + Math.sin(2 * th)) / Math.PI) * R2D;
+    const lam = Math.abs(Math.cos(th)) < 1e-12 ? 0 : (Math.PI * x) / Math.cos(th);
+    return { l: mod360(-lam * R2D), b };
+  }
+
+  const api = { eqToGal, mollweide, mollweideInverse, sites, jd, msFromJd, gmst, precess, altaz, sunRaDec, roemer, baryToUtcMs, track, bursts };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.SkyAstro = api;
 })(typeof window !== 'undefined' ? window : globalThis);

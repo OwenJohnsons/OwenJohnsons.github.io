@@ -7,6 +7,7 @@
   const $ = (id) => document.getElementById(id);
   const HOUR = 3600000;
   const PROFILES_URL = '/assets/data/epn-profiles.json';
+  const SKY_DIR = '/assets/data/skymaps/';
 
   const css = getComputedStyle(document.documentElement);
   const C = (name) => css.getPropertyValue(name).trim();
@@ -192,6 +193,7 @@
           filter: (i) => i.datasetIndex !== 2,
           callbacks: {
             title: (items) => {
+              if (!items.length) return '';
               const t = items[0].parsed.x;
               return `${isoSec(t).replace('T', ' ')} UTC · ${fmtLocal(t, state.site.tz, { month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' })} local`;
             },
@@ -312,6 +314,7 @@
     summarise();
     showProfile(matchPreset());
     renderBursts();
+    drawSky();
     defaultObsStart();
     refreshCommands();
     writeState();
@@ -444,6 +447,103 @@
     $('btn-copy').textContent = 'copy';
   }
 
+  // ---------- sky maps (Haslam 408 MHz, NE2025 DM) ----------
+
+  let sky = null; // sky-lookup.json
+
+  // Bilinear lookup in the 2-degree Galactic grid (l wraps).
+  function skyValue(map, l, b) {
+    const { step, nl, nb } = sky;
+    const fi = (((l % 360) + 360) % 360) / step, fj = Math.min(Math.max((b + 90) / step, 0), nb - 1);
+    const i0 = Math.floor(fi), j0 = Math.min(Math.floor(fj), nb - 2);
+    const di = fi - i0, dj = fj - j0, i1 = (i0 + 1) % nl;
+    const g = map.grid, at = (i, j) => g[j * nl + i];
+    return (at(i0, j0) * (1 - di) + at(i1, j0) * di) * (1 - dj) + (at(i0, j0 + 1) * (1 - di) + at(i1, j0 + 1) * di) * dj;
+  }
+
+  const fmtT = (v) => (v >= 100 ? v.toFixed(0) : v.toPrecision(3));
+  function readout(key, l, b) {
+    const m = sky[key], v = skyValue(m, l, b);
+    if (key === 'haslam') {
+      const t60 = v * (60 / m.freq) ** m.beta;
+      return `T₄₀₈ ${fmtT(v)} K · T₆₀ ≈ ${fmtT(t60)} K`;
+    }
+    return `DM ${v.toFixed(0)} ${m.unit}`;
+  }
+
+  function setupSky() {
+    for (const key of ['haslam', 'dm']) {
+      const m = sky[key];
+      $(`${key}-img`).src = SKY_DIR + m.img;
+      $(`${key}-bar`).style.background = `linear-gradient(90deg, ${m.scale.colors.join(', ')})`;
+      $(`${key}-ticks`).innerHTML = m.scale.ticks.map((t) => `<span style="left:${(t.f * 100).toFixed(1)}%">${t.v}</span>`).join('');
+      const cv = $(`${key}-overlay`);
+      cv.addEventListener('mousemove', (e) => {
+        const r = cv.getBoundingClientRect();
+        const p = A.mollweideInverse(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2);
+        $(`${key}-read`).textContent = p ? `l ${p.l.toFixed(1)}°, b ${p.b.toFixed(1)}° · ${readout(key, p.l, p.b)}` : '';
+      });
+      cv.addEventListener('mouseleave', () => { $(`${key}-read`).textContent = ''; });
+    }
+    new ResizeObserver(() => drawSky()).observe($('haslam-overlay'));
+  }
+
+  // Declination limits for the current site: horizon and elevation limit.
+  function decLimits() {
+    const lat = state.site.lat;
+    const sgn = lat >= 0 ? -1 : 1; // the never-visible cap is on the far side of the equator
+    return [
+      { dec: lat + sgn * 90, dash: [] },
+      { dec: lat + sgn * (90 - state.minAlt), dash: [6, 3, 1.5, 3] },
+    ].filter((d) => Math.abs(d.dec) < 90);
+  }
+
+  function drawSky() {
+    if (!sky || !state) return;
+    const g = A.eqToGal(state.ra, state.dec);
+    for (const key of ['haslam', 'dm']) {
+      const cv = $(`${key}-overlay`);
+      const dpr = window.devicePixelRatio || 1;
+      const w = cv.clientWidth, h = cv.clientHeight;
+      if (!w || !h) continue;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      const ctx = cv.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const px = (p) => [((p.x + 1) / 2) * w, ((1 - p.y) / 2) * h];
+
+      // site declination limits
+      ctx.strokeStyle = 'rgba(255, 216, 107, .75)'; ctx.lineWidth = 1.2;
+      for (const lim of decLimits()) {
+        ctx.setLineDash(lim.dash);
+        ctx.beginPath();
+        let prev = null;
+        for (let ra = 0; ra <= 360; ra += 0.5) {
+          const q = A.eqToGal(ra, lim.dec), [x, y] = px(A.mollweide(q.l, q.b));
+          if (prev && Math.abs(x - prev[0]) < w / 3) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+          prev = [x, y];
+        }
+        ctx.stroke();
+      }
+
+      // target
+      const [tx, ty] = px(A.mollweide(g.l, g.b));
+      ctx.setLineDash([]);
+      ctx.strokeStyle = 'rgba(5, 8, 6, .9)'; ctx.lineWidth = 4;
+      const cross = () => { ctx.beginPath(); ctx.arc(tx, ty, 7, 0, 2 * Math.PI); ctx.moveTo(tx - 13, ty); ctx.lineTo(tx - 4, ty); ctx.moveTo(tx + 4, ty); ctx.lineTo(tx + 13, ty); ctx.moveTo(tx, ty - 13); ctx.lineTo(tx, ty - 4); ctx.moveTo(tx, ty + 4); ctx.lineTo(tx, ty + 13); ctx.stroke(); };
+      cross();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5;
+      cross();
+      ctx.font = `11px ${C('--mono')}`; ctx.textBaseline = 'middle';
+      const label = state.name, lw = ctx.measureText(label).width;
+      const lx = tx + 16 + lw > w ? tx - 16 - lw : tx + 16;
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(5, 8, 6, .9)'; ctx.strokeText(label, lx, ty);
+      ctx.fillStyle = '#ffffff'; ctx.fillText(label, lx, ty);
+
+      $(`${key}-cap`).textContent = `${state.name} (l ${g.l.toFixed(2)}°, b ${g.b.toFixed(2)}°): ${readout(key, g.l, g.b)}` +
+        (key === 'haslam' ? ` (β = ${sky.haslam.beta})` : ` through the Galaxy (${sky.dm.model})`);
+    }
+  }
+
   // ---------- wiring ----------
 
   function wire() {
@@ -475,6 +575,11 @@
       $('cmd-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
+
+  fetch(SKY_DIR + 'sky-lookup.json')
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((data) => { sky = data; setupSky(); drawSky(); })
+    .catch(() => { const sec = $('sky-section'); if (sec) sec.hidden = true; });
 
   fetch(PROFILES_URL)
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))

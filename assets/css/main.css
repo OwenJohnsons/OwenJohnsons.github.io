@@ -274,11 +274,22 @@ input[type=checkbox] { accent-color: var(--green); justify-self: start; }
 .sky-slider label { color: var(--green); }
 .sky-slider label span { color: var(--green-dim); }
 .sky-sliders .check { margin-top: .2rem; }
+.sky-maps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.sky-map { margin: 0; }
+.sky-map__wrap { position: relative; padding: .6rem; }
+.sky-map__wrap img { display: block; width: 100%; height: auto; }
+.sky-map__wrap canvas { position: absolute; inset: .6rem; width: calc(100% - 1.2rem); height: calc(100% - 1.2rem); cursor: crosshair; }
+.sky-map__read { color: var(--yellow); }
+.sky-map__scale { display: grid; gap: .15rem; padding: 0 .9rem; }
+.sky-map__bar { height: 8px; border: 1px solid var(--border2); border-radius: 2px; }
+.sky-map__ticks { position: relative; height: 1.1rem; font-size: .75rem; color: var(--green-dim); }
+.sky-map__ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.sky-map figcaption { padding: .3rem .9rem .8rem; font-size: .82rem; }
 #burst-table tr.dim td { color: var(--green-dim); opacity: .7; }
 #burst-table .button--sm { font-size: .78rem; }
 
 @media (max-width: 900px) {
-  .sky-grid { grid-template-columns: minmax(0, 1fr); }
+  .sky-grid, .sky-maps { grid-template-columns: minmax(0, 1fr); }
   .sky-chart { height: 340px; }
 }
 @media (max-width: 640px) {

@@ -126,10 +126,37 @@ scripts:
   <div class="table-wrap" id="burst-table"></div>
 </section>
 
+<section id="sky-section">
+  <h2>Sky</h2>
+  <p class="meta">Galactic Mollweide (l = 0° at the centre, increasing to the left). Cross: target. The solid line marks the
+  horizon declination limit for the site and the dash-dot line the elevation limit; the sky beyond them is never
+  visible. Hover over a map to read values.</p>
+  <div class="sky-maps">
+    <figure class="sky-pane sky-map" data-map="haslam">
+      <div class="sky-pane__bar"><span class="deck__prompt">Haslam 408 MHz</span><span class="sky-map__read" id="haslam-read"></span></div>
+      <div class="sky-map__wrap">
+        <img id="haslam-img" alt="" width="960" height="480">
+        <canvas id="haslam-overlay" aria-hidden="true"></canvas>
+      </div>
+      <div class="sky-map__scale"><span class="sky-map__bar" id="haslam-bar"></span><span class="sky-map__ticks" id="haslam-ticks"></span></div>
+      <figcaption class="meta" id="haslam-cap"></figcaption>
+    </figure>
+    <figure class="sky-pane sky-map" data-map="dm">
+      <div class="sky-pane__bar"><span class="deck__prompt">NE2025 Galactic DM</span><span class="sky-map__read" id="dm-read"></span></div>
+      <div class="sky-map__wrap">
+        <img id="dm-img" alt="" width="960" height="480">
+        <canvas id="dm-overlay" aria-hidden="true"></canvas>
+      </div>
+      <div class="sky-map__scale"><span class="sky-map__bar" id="dm-bar"></span><span class="sky-map__ticks" id="dm-ticks"></span></div>
+      <figcaption class="meta" id="dm-cap"></figcaption>
+    </figure>
+  </div>
+</section>
+
 <p class="meta">
   Ported from <code>burst_visibility.py</code>. Precessed J2000 positions, low-precision Sun, and
   barycentric times converted to topocentric UTC with a Roemer delay that includes the Sun's
   offset from the barycentre (within 1 s of astropy). Profiles are from the EPN database
   (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; see the linked reference on each one).
-  Everything runs in your browser, and the URL saves your inputs.
+  Sky maps: Haslam et al. (1982) 408 MHz (destriped, desourced; via <code>pygdsm</code>) and the NE2025 model DM integrated through the Galaxy (via <code>pygedm</code>), rendered by <code>scripts/make_sky_maps.py</code>. Everything runs in your browser, and the URL saves your inputs.
 </p>
