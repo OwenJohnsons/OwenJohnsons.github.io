@@ -235,3 +235,55 @@ td { color: var(--bright); border-bottom: 1px dashed var(--border); }
 
 /* small inline button, e.g. "read thesis" beside an education entry */
 .button--sm { padding: 0 .5rem; margin-left: .4rem; font-size: .8rem; box-shadow: none; }
+
+/* OVRO-LWA obs (/tools/ovro-lwa-obs/) */
+body.wide { max-width: 1280px; }
+body.wide [hidden] { display: none !important; }
+body.wide .page > p { max-width: var(--measure); }
+.sky-controls { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: .5rem 2rem; }
+.sky-row { display: grid; grid-template-columns: 9rem 1fr; gap: .75rem; align-items: center; }
+.sky-row label { color: var(--green); }
+.sky-row label span, .sky-eph summary span { color: var(--green-dim); }
+.sky-eph { grid-column: 1 / -1; border: 1px dashed var(--border); border-radius: 4px; padding: .4rem .75rem; }
+.sky-eph[open] { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: .5rem 2rem; }
+.sky-eph summary { grid-column: 1 / -1; cursor: pointer; color: var(--green); }
+.sky-controls .check { grid-column: 1 / -1; margin-top: .25rem; }
+input[type=text], input[type=datetime-local], select {
+  width: 100%; font: inherit; color: var(--bright); background: var(--panel);
+  border: 1px solid var(--border2); border-radius: 4px; padding: .15rem .4rem; color-scheme: dark;
+}
+select option { background: var(--bg); }
+input[type=text]:focus, input[type=datetime-local]:focus, select:focus { outline: none; box-shadow: 0 0 0 2px var(--shadow); }
+input[type=checkbox] { accent-color: var(--green); justify-self: start; }
+
+.sky-grid { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: 1rem; margin-top: 1rem; }
+.sky-pane { border: 1px solid var(--border2); border-radius: 6px; background: var(--panel); box-shadow: 0 0 14px var(--shadow) inset; min-width: 0; }
+.sky-pane__bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; padding: .4rem .9rem; border-bottom: 1px dashed var(--border2); color: var(--green-dim); font-size: .85rem; }
+.sky-pane__bar select { width: auto; padding: 0 .3rem; font-size: .8rem; }
+.sky-chart { height: 420px; padding: .5rem .5rem .25rem; }
+.sky-chart--prof { height: 300px; }
+.sky-chart canvas { cursor: crosshair; }
+.sky-chart--prof canvas { cursor: default; }
+.sky-prof-meta { margin: 0; padding: .4rem .9rem .8rem; font-size: .82rem; }
+.sky-buttons { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
+.sky-buttons .button, #burst-table .button { cursor: pointer; font: inherit; background: transparent; color: var(--green); }
+.sky-buttons .button:hover, #burst-table .button:hover { background: var(--green); color: var(--bg); }
+.sky-buttons .button:disabled { opacity: .4; cursor: not-allowed; background: transparent; color: var(--green); }
+.sky-sliders { display: grid; gap: .6rem; padding: .9rem; border: 1px solid var(--border2); border-radius: 6px; background: var(--panel); }
+.sky-slider { display: grid; grid-template-columns: 9rem minmax(0, 1fr) 13rem; gap: .9rem; align-items: center; }
+.sky-slider label { color: var(--green); }
+.sky-slider label span { color: var(--green-dim); }
+.sky-sliders .check { margin-top: .2rem; }
+#burst-table tr.dim td { color: var(--green-dim); opacity: .7; }
+#burst-table .button--sm { font-size: .78rem; }
+
+@media (max-width: 900px) {
+  .sky-grid { grid-template-columns: minmax(0, 1fr); }
+  .sky-chart { height: 340px; }
+}
+@media (max-width: 640px) {
+  .sky-controls, .sky-eph[open] { grid-template-columns: minmax(0, 1fr); }
+  .sky-row { grid-template-columns: 8rem minmax(0, 1fr); }
+  .sky-slider { grid-template-columns: minmax(0, 1fr) 11rem; gap: .25rem .75rem; }
+  .sky-slider label { grid-column: 1 / -1; }
+}

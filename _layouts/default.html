@@ -8,7 +8,7 @@
   <link rel="icon" href="{{ '/images/favicons/radio.ico' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
 </head>
-<body>
+<body{% if page.wide %} class="wide"{% endif %}>
   <div class="crt" aria-hidden="true"></div>
 
   <header class="site-header">

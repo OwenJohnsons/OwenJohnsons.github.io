@@ -1,0 +1,135 @@
+---
+title: OVRO-LWA obs
+command: ./ovro-lwa-obs
+permalink: /tools/ovro-lwa-obs/
+wide: true
+description: OVRO-LWA observation planner — elevation tracks, LPT burst and binary conjunction windows, tip-tilt commands and low-frequency EPN profiles.
+scripts:
+  - https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js
+  - /assets/js/sky-astro.js
+  - /assets/js/ovro-lwa-obs.js
+---
+<p>
+  Plan an OVRO-LWA observation. Pick a pulsar or type in coordinates (decimal degrees, J2000) to get
+  its elevation track. Add an ephemeris to mark burst windows for a long-period transient, or
+  superior conjunctions for a binary. Then drag the sliders to place the observation and copy the
+  <code>lwaobserving</code> commands. The right-hand pane shows a 30–85 MHz pulse profile from the
+  <a href="https://psrweb.jb.man.ac.uk/epndb/">EPN database</a>, or the lowest-frequency profile
+  available if there isn't one in that band.
+</p>
+
+<h2>Target</h2>
+<form id="sky-controls" class="controls sky-controls" onsubmit="return false">
+  <div class="sky-row">
+    <label for="preset">preset</label>
+    <select id="preset"></select>
+  </div>
+  <div class="sky-row">
+    <label for="name">name</label>
+    <input type="text" id="name" spellcheck="false" autocomplete="off">
+  </div>
+  <div class="sky-row">
+    <label for="ra">ra <span>(deg)</span></label>
+    <input type="number" id="ra" step="any" min="0" max="360">
+  </div>
+  <div class="sky-row">
+    <label for="dec">dec <span>(deg)</span></label>
+    <input type="number" id="dec" step="any" min="-90" max="90">
+  </div>
+  <div class="sky-row">
+    <label for="site">site</label>
+    <select id="site"></select>
+  </div>
+  <div class="sky-row">
+    <label for="start">start <span>(UTC)</span></label>
+    <input type="datetime-local" id="start" step="3600">
+  </div>
+  <div class="sky-row">
+    <label for="days">days</label>
+    <input type="number" id="days" min="0.25" max="7" step="0.25" value="1">
+  </div>
+  <div class="sky-row">
+    <label for="minalt">elevation limit <span>(deg)</span></label>
+    <input type="number" id="minalt" min="0" max="89" step="1" value="30">
+  </div>
+  <details class="sky-eph" id="eph">
+    <summary>burst / superior conjunction <span>(optional, for LPTs and binaries)</span></summary>
+    <div class="sky-row">
+      <label for="t0">T<sub>0</sub> <span>(burst or sup. conj., JD/MJD)</span></label>
+      <input type="number" id="t0" step="any">
+    </div>
+    <div class="sky-row">
+      <label for="frame">frame</label>
+      <select id="frame"><option value="bary">barycentric (TDB)</option><option value="topo">topocentric (UTC)</option></select>
+    </div>
+    <div class="sky-row">
+      <label for="period">period / P<sub>b</sub> <span>(s)</span></label>
+      <input type="number" id="period" step="any" min="0">
+    </div>
+    <div class="sky-row">
+      <label for="perr">±σ<sub>P</sub> <span>(s)</span></label>
+      <input type="number" id="perr" step="any" min="0" value="0">
+    </div>
+    <div class="sky-row">
+      <label for="t0err">±σ<sub>T0</sub> <span>(s)</span></label>
+      <input type="number" id="t0err" step="any" min="0" value="0">
+    </div>
+  </details>
+  <label class="check"><input type="checkbox" id="showsun" checked> -sun <span>(plot the Sun's elevation)</span></label>
+</form>
+<p id="sky-error" class="error" role="alert"></p>
+
+<div class="sky-grid">
+  <section class="sky-pane sky-pane--main">
+    <div class="sky-pane__bar"><span class="deck__prompt" id="track-title">elevation</span><span id="track-summary"></span></div>
+    <div class="chart sky-chart"><canvas id="alt-chart" aria-label="Elevation against time"></canvas></div>
+  </section>
+  <aside class="sky-pane sky-pane--side">
+    <div class="sky-pane__bar"><span class="deck__prompt" id="prof-title">profile</span><select id="prof-select" hidden aria-label="Profile frequency"></select></div>
+    <div class="chart sky-chart sky-chart--prof" id="prof-wrap"><canvas id="prof-chart" aria-label="Pulse profile"></canvas></div>
+    <p class="meta sky-prof-meta" id="prof-meta"></p>
+  </aside>
+</div>
+
+<section id="cmd-section">
+  <h2>Observation</h2>
+  <p class="meta" id="cmd-note"></p>
+  <form class="sky-sliders" onsubmit="return false">
+    <div class="sky-slider">
+      <label for="obs-start-range">obs start <span>(UTC)</span></label>
+      <input type="range" id="obs-start-range" min="0" max="1440" step="1" aria-label="Observation start">
+      <input type="datetime-local" id="obs-start" step="1">
+    </div>
+    <div class="sky-slider">
+      <label for="obs-dur-range">duration <span>(min)</span></label>
+      <input type="range" id="obs-dur-range" min="1" max="480" step="1" value="60" aria-label="Observation duration">
+      <input type="number" id="obs-dur" min="1" max="1440" step="1" value="60">
+    </div>
+    <div class="sky-slider">
+      <label for="int-range">int time <span>(s)</span></label>
+      <input type="range" id="int-range" min="0.1" max="10" step="0.1" value="1" aria-label="Integration time">
+      <input type="number" id="int-time" min="0.001" step="any" value="1">
+    </div>
+    <label class="check"><input type="checkbox" id="do-cal" checked> --do-cal <span>(calibrate the beam)</span></label>
+  </form>
+  <div class="sky-buttons">
+    <button type="button" class="button" id="btn-reg">create-sdf</button>
+    <button type="button" class="button" id="btn-tt">tip-tilt</button>
+    <button type="button" class="button" id="btn-copy" hidden>copy</button>
+  </div>
+  <pre id="cmd-out" hidden></pre>
+</section>
+
+<section id="burst-section" hidden>
+  <h2>Predicted bursts / conjunctions</h2>
+  <p class="meta" id="burst-note"></p>
+  <div class="table-wrap" id="burst-table"></div>
+</section>
+
+<p class="meta">
+  Ported from <code>burst_visibility.py</code>. Precessed J2000 positions, low-precision Sun, and
+  barycentric times converted to topocentric UTC with a Roemer delay that includes the Sun's
+  offset from the barycentre (within 1 s of astropy). Profiles are from the EPN database
+  (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; see the linked reference on each one).
+  Everything runs in your browser, and the URL saves your inputs.
+</p>

@@ -1,3 +1,6 @@
 - title: Dedispersion planner
   url: /tools/dm-plan/
   description: DM steps, trial counts and smearing for an observing setup.
+- title: OVRO-LWA obs
+  url: /tools/ovro-lwa-obs/
+  description: Elevation tracks, LPT burst and binary conjunction windows, and LWA (tip-tilt) commands, with low-frequency EPN pulse profiles.
